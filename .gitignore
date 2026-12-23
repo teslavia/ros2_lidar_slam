@@ -1,0 +1,19 @@
+# ROS 2 colcon build artifacts
+build/
+install/
+log/
+
+# Pixi local environment
+.pixi/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS / IDE metadata
+.DS_Store
+._*
+.vscode/
+.idea/
+*.swp
+*~

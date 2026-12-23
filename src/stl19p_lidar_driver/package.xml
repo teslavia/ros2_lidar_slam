@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>stl19p_lidar_driver</name>
+  <version>1.0.0</version>
+  <description>Industrial C++17 ROS 2 Lifecycle driver for LDROBOT STL-19P (D500) 2D DToF LiDAR with epoll I/O, lock-free ring buffer, flying-pixel filtering, timestamp de-jitter, and diagnostics.</description>
+  <maintainer email="rock@example.com">rock</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <depend>lifecycle_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>diagnostic_msgs</depend>
+
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>cartographer_ros</exec_depend>
+  <exec_depend>foxglove_bridge</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

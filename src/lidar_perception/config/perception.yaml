@@ -1,0 +1,14 @@
+lidar_perception_node:
+  ros__parameters:
+    abd_lambda_deg: 12.0
+    abd_sigma_r_m: 0.025
+    max_cluster_range_m: 5.5
+    min_cluster_points: 8
+    max_cluster_diameter_m: 1.5
+    reflective_intensity_thresh: 245.0
+    gate_distance_m: 0.45
+    min_hits_to_confirm: 5
+    max_missed_frames: 10
+    moving_speed_thresh_mps: 0.15
+    danger_radius_m: 0.50
+    caution_radius_m: 1.20

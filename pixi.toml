@@ -1,0 +1,31 @@
+[workspace]
+name = "stl19p-ros2-slam"
+channels = [
+    "https://prefix.dev/conda-forge",
+    "https://prefix.dev/robostack-humble",
+]
+platforms = ["linux-aarch64"]
+
+[dependencies]
+# C++17 build toolchain + OpenCV (zero root apt install needed)
+cxx-compiler = "*"
+cmake = "*"
+ninja = "*"
+pkg-config = "*"
+colcon-common-extensions = "*"
+libopencv = "*"
+
+# ROS 2 Humble core + lifecycle + diagnostics + perception + SLAM + visualization
+ros2-ros-base = "*"
+ros2-rclcpp-lifecycle = "*"
+ros2-diagnostic-msgs = "*"
+ros2-visualization-msgs = "*"
+ros2-cartographer-ros = "*"
+ros2-foxglove-bridge = "*"
+ros2-tf2-ros = "*"
+
+[tasks]
+build = "colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release -G Ninja"
+slam = "bash -c 'source install/setup.bash && ros2 launch stl19p_lidar_driver slam.launch.py driver:=cpp'"
+slam-py = "bash -c 'source install/setup.bash && ros2 launch stl19p_lidar_driver slam.launch.py driver:=py'"
+bench = "bash -c 'source install/setup.bash && python3 scripts/benchmark_scan.py'"

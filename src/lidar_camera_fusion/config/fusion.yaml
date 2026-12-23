@@ -1,0 +1,29 @@
+lidar_camera_fusion_node:
+  ros__parameters:
+    video_device: "auto"
+    image_width: 640
+    image_height: 480
+    jpeg_quality: 75
+    max_sync_dt_ms: 150.0
+    # RK3588 NPU YOLOv8 semantic detection
+    enable_rknn: true
+    rknn_model_path: "/opt/neuro-pipeline/models/yolov8s-640-640.rknn"
+    yolo_conf_thresh: 0.35
+    yolo_nms_thresh: 0.45
+    show_lidar_boxes: false
+    # IMX219 640x480 typical pinhole intrinsics (~62 deg HFOV)
+    fx: 530.0
+    fy: 530.0
+    cx: 320.0
+    cy: 240.0
+    k1: 0.0
+    k2: 0.0
+    p1: 0.0
+    p2: 0.0
+    # Extrinsics: LiDAR -> Camera (can be tuned live via `ros2 param set`)
+    ext_tx_m: 0.0
+    ext_ty_m: 0.0
+    ext_tz_m: 0.05
+    ext_roll_deg: 0.0
+    ext_pitch_deg: 15.0
+    ext_yaw_deg: 0.0
